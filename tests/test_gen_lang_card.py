@@ -73,6 +73,15 @@ class RenderTest(unittest.TestCase):
         self.assertIn("&lt;script&gt;&amp;", svg)
         self.assertIn(("<script>&", "50.0%"), legend(svg))
 
+    def test_top_n_larger_than_palette(self):
+        old = card.TOP_N
+        card.TOP_N = len(card.PALETTE) + 2
+        try:
+            rows = legend(card.render(Counter({f"L{i}": 10 for i in range(card.TOP_N)})))
+        finally:
+            card.TOP_N = old
+        self.assertEqual(len(rows), len(card.PALETTE) + 2)
+
     def test_empty_totals_exit(self):
         with self.assertRaises(SystemExit) as ctx:
             card.render(Counter())

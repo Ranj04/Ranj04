@@ -75,7 +75,7 @@ def render(totals):
 
     top = totals.most_common(TOP_N)
     rest = total - sum(c for _, c in top)
-    rows = [(name, count / total * 100, PALETTE[i]) for i, (name, count) in enumerate(top)]
+    rows = [(name, count / total * 100, PALETTE[i % len(PALETTE)]) for i, (name, count) in enumerate(top)]
     if rest > 0:
         rows.append(("Other", rest / total * 100, OTHER))
 
