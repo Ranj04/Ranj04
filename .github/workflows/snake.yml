@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: Test language card renderer
+        run: python3 -m unittest discover -s tests
+
       - name: Generate contribution snake
         uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
