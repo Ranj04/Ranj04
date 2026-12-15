@@ -8,6 +8,11 @@ on:
     branches:
       - main
 
+# Scheduled and push runs both push to the `output` branch; run them one at a time.
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
